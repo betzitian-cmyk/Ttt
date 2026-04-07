@@ -21,16 +21,16 @@ async function startServer() {
 
   app.use(express.json());
   app.use(session({
-    secret: process.env.SESSION_SECRET || 'invoice-extractor-secret',
-    resave: false,
-    saveUninitialized: false,
-    proxy: true,
-    cookie: {
-      secure: true,
-      sameSite: 'none',
-      maxAge: 24 * 60 * 60 * 1000 // 24 hours
-    }
-  }));
+secret: process.env.SESSION_SECRET || 'invoice-extractor-secret',
+ 25 |     resave: false,
+ 26 |     saveUninitialized: false,
+ 27 |     proxy: true,
+ 28 |     cookie: {
+ 29 |       secure: process.env.NODE_ENV === 'production',
+ 30 |       sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+ 31 |       maxAge: 24 * 60 * 60 * 1000 // 24 hours
+ 32 |     }
+ 33 |   }));
 
   // Logging middleware to help debug
   app.use((req, res, next) => {
